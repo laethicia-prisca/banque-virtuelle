@@ -1,0 +1,28 @@
+# Enable Rewrite Engine
+RewriteEngine On
+
+# Prevent directory listing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^\.">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# PHP Security Settings
+php_flag display_errors Off
+php_flag log_errors On
+
+# Set default index file
+DirectoryIndex index.php
+
+# Custom Error Pages (optional)
+# ErrorDocument 404 /virtual-banking/public/404.php
+# ErrorDocument 500 /virtual-banking/public/500.php
+
+# Protect config files
+<FilesMatch "(config\.php|database\.php)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
